@@ -1,0 +1,13 @@
+local_costmap:
+  ros__parameters:
+    plugins: ["nvblox_costmap_plugin::NvbloxLayer", "voxel_layer", "inflation_layer"]
+    nvblox_costmap_plugin::NvbloxLayer:
+      plugin: "nvblox_costmap_plugin::NvbloxLayer"
+      # Add other nvblox parameters here
+
+global_costmap:
+  ros__parameters:
+    plugins: ["nvblox_costmap_plugin::NvbloxLayer", "voxel_layer", "inflation_layer"]
+    nvblox_costmap_plugin::NvbloxLayer:
+      plugin: "nvblox_costmap_plugin::NvbloxLayer"
+      # Add other nvblox parameters here
