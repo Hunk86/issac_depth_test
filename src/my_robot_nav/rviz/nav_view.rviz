@@ -1,0 +1,9 @@
+Visualization Manager:
+  Class: "rviz2/VisualizationManager"
+  Displays:
+    - {Name: TF, Class: rviz2/TF, Enabled: true}
+    - {Name: Camera Image, Class: rviz2/Image, Topic: /rgb/image_raw, Enabled: true}
+    - {Name: Depth Image, Class: rviz2/Image, Topic: /depth/image_raw, Enabled: true}
+    - {Name: nvblox Mesh, Class: rviz2/Marker, Topic: /nvblox/mesh, Enabled: true}
+  Global Options:
+    Fixed Frame: map

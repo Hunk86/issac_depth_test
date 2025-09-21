@@ -16,6 +16,17 @@ def generate_launch_description():
                 ('depth_image_topic', '/depth/image_raw')
             ]
         ),
+        # Local MDE node (placeholder) so we can start a basic node from this package
+        Node(
+            package='my_robot_nav',
+            executable='mde_node',
+            name='mde_node',
+            parameters=[{}],
+            remappings=[
+                ('/rgb/image_raw', '/rgb/image_raw'),
+                ('/depth/image_raw', '/depth/image_raw')
+            ]
+        ),
         Node(
             package='isaac_ros_nvblox',
             executable='nvblox_node',
@@ -27,6 +38,14 @@ def generate_launch_description():
                 ('color/image', '/rgb/image_raw'),
                 ('color/camera_info', '/camera_info')
             ]
+        ),
+        # RViz for visualization
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            name='rviz2',
+            arguments=['-d', 'install/my_robot_nav/share/my_robot_nav/rviz/nav_view.rviz'],
+            output='screen'
         ),
         # Add Nav2 launch here as needed
     ])
